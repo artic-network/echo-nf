@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://raw.githubusercontent.com/rmcolq/echo-nf/main/nextflow_schema.json",
+  "title": "rmcolq/echo-nf",
+  "description": "Nextflow wrapper for ECHO: estimating missing case counts from timed phylogenetic trees.",
+  "type": "object",
+  "definitions": {
+    "input_output_options": {
+      "title": "Input/output options",
+      "type": "object",
+      "required": [
+        "tree"
+      ],
+      "properties": {
+        "tree": {
+          "type": "string",
+          "format": "file-path",
+          "description": "Newick tree with branch lengths (file path or glob). Each file is analysed separately."
+        },
+        "n_samples": {
+          "type": "integer",
+          "description": "Number of sampled cases. Defaults to the number of tips in the tree."
+        },
+        "outdir": {
+          "type": "string",
+          "format": "directory-path",
+          "default": "output",
+          "description": "Output directory."
+        }
+      }
+    },
+    "epidemiological_parameters": {
+      "title": "Epidemiological parameters",
+      "type": "object",
+      "required": [
+        "latent_duration",
+        "infectious_duration",
+        "Re"
+      ],
+      "properties": {
+        "latent_duration": {
+          "type": "number",
+          "description": "Mean latent period, in days."
+        },
+        "infectious_duration": {
+          "type": "number",
+          "description": "Mean infectious period, in days."
+        },
+        "Re": {
+          "type": "number",
+          "description": "Effective reproduction number."
+        },
+        "time_scale": {
+          "type": "string",
+          "enum": [
+            "years",
+            "days"
+          ],
+          "default": "years",
+          "description": "Units of the tree's branch lengths."
+        },
+        "CI": {
+          "type": "number",
+          "default": 0.95,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence/credible interval level."
+        }
+      }
+    },
+    "advanced_options": {
+      "title": "Advanced options",
+      "type": "object",
+      "properties": {
+        "container_platform": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "native",
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "default": "auto",
+          "description": "Docker platform."
+        }
+      }
+    },
+    "ascertainment_options": {
+      "title": "Ascertainment options (preliminary estimator)",
+      "type": "object",
+      "description": "Inputs to estimate_ascertainment() from the ECHO ascertainment branch (not yet peer-reviewed). Durations in days.",
+      "required": [
+        "offspring_dispersion",
+        "generation_mean",
+        "generation_var",
+        "sampling_delay_mean",
+        "sampling_delay_var"
+      ],
+      "properties": {
+        "offspring_dispersion": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Dispersion (k) of the negative-binomial offspring distribution (mean = Re)."
+        },
+        "generation_mean": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Mean of the gamma generation interval (days)."
+        },
+        "generation_var": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Variance of the gamma generation interval (days^2)."
+        },
+        "sampling_delay_mean": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Mean of the gamma sampling delay (days)."
+        },
+        "sampling_delay_var": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Variance of the gamma sampling delay (days^2)."
+        },
+        "growth_rate": {
+          "type": "number",
+          "default": 0,
+          "description": "Exponential growth rate of infections per year, shaping the time-of-infection density. 0 gives a uniform density."
+        },
+        "n_steps": {
+          "type": "integer",
+          "default": 500,
+          "minimum": 10,
+          "description": "Number of time steps for numerical integration."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/input_output_options"
+    },
+    {
+      "$ref": "#/definitions/epidemiological_parameters"
+    },
+    {
+      "$ref": "#/definitions/ascertainment_options"
+    },
+    {
+      "$ref": "#/definitions/advanced_options"
+    }
+  ]
+}
