@@ -4,8 +4,10 @@ on:
   release:
     types: [published]
   push:
-    tags:
-      - 'v*'
+    tags: |
+      type=semver,pattern={{version}}
+      type=semver,pattern={{major}}.{{minor}}
+      type=raw,value=latest,enable=${{ github.event_name != 'workflow_dispatch' }}
   workflow_dispatch:
 
 env:

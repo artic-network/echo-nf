@@ -9,6 +9,6 @@ RUN apt-get update \
 RUN R -q -e 'install.packages(c("remotes", "ape", "lubridate"), repos = "https://cloud.r-project.org")' \
     && R -q -e 'remotes::install_github("MAGPIE-SFU/echo@ascertainment", upgrade = "never")' \
     && R -q -e 'library(echo); stopifnot(exists("estimate_ascertainment"))' \
-    && R -q -e 'remotes::install_gitub("beast-dev/RBeast", upgrate = "never")'
+    && R -q -e 'remotes::install_github("beast-dev/RBeast", upgrade = "never")'
 
 CMD ["/bin/bash"]
