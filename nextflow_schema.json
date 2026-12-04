@@ -9,13 +9,50 @@
       "title": "Input/output options",
       "type": "object",
       "required": [
-        "tree"
+        "tree",
+        "logfile",
+        "tree_prior",
+        "end_date",
+        "outdir"
       ],
       "properties": {
         "tree": {
           "type": "string",
           "format": "file-path",
-          "description": "Newick tree with branch lengths (file path or glob). Each file is analysed separately."
+          "description": "A BEAST trees file."
+        },
+        "logfile": {
+          "type": "string",
+          "format": "file-path",
+          "description": "A BEAST log file."
+        },
+        "tree_prior": {
+          "type": "string",
+          "title": "Tree prior",
+          "default": null,
+          "description": "The tree prior used to reconstruct the phylogenies.",
+          "enum": [
+            "SkyGrid",
+            "Exponential growth coalescent"
+          ]
+        },
+        "burn_in": {
+          "type": "integer",
+          "title": "Burn-in",
+          "default": null,
+          "description": "Number of BEAST samples to treat as burn-in. Defaults to 10% of samples."
+        },
+        "n_trees": {
+          "type": "integer",
+          "title": "Number of trees to use",
+          "default": null,
+          "description": "Number of BEAST trees to run ascertainment estimator on. Defaults to all 10% of samples."
+        },
+        "end_date": {
+          "type": "string",
+          "title": "Most recent tip date",
+          "default": null,
+          "description": "Date of the most recent tip in the tree in YYYY-MM-DD format."
         },
         "n_samples": {
           "type": "integer",
@@ -47,24 +84,15 @@
           "description": "Mean infectious period, in days."
         },
         "Re": {
-          "type": "number",
-          "description": "Effective reproduction number."
-        },
-        "time_scale": {
           "type": "string",
-          "enum": [
-            "years",
-            "days"
-          ],
-          "default": "years",
-          "description": "Units of the tree's branch lengths."
+          "description": "Effective reproduction number."
         },
         "CI": {
           "type": "number",
           "default": 0.95,
           "minimum": 0,
           "maximum": 1,
-          "description": "Confidence/credible interval level."
+          "description": "Confidence interval level."
         }
       }
     },
@@ -122,15 +150,10 @@
           "exclusiveMinimum": 0,
           "description": "Variance of the gamma sampling delay (days^2)."
         },
-        "growth_rate": {
-          "type": "number",
-          "default": 0,
-          "description": "Exponential growth rate of infections per year, shaping the time-of-infection density. 0 gives a uniform density."
-        },
         "n_steps": {
           "type": "integer",
-          "default": 500,
-          "minimum": 10,
+          "default": 1000,
+          "minimum": 100,
           "description": "Number of time steps for numerical integration."
         }
       }

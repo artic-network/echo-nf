@@ -6,8 +6,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # ECHO (ascertainment branch) installed from GitHub; remotes pulls its R dependencies (future.apply)
-RUN R -q -e 'install.packages(c("remotes", "ape"), repos = "https://cloud.r-project.org")' \
+RUN R -q -e 'install.packages(c("remotes", "ape", "lubridate"), repos = "https://cloud.r-project.org")' \
     && R -q -e 'remotes::install_github("MAGPIE-SFU/echo@ascertainment", upgrade = "never")' \
-    && R -q -e 'library(echo); stopifnot(exists("estimate_ascertainment"))'
+    && R -q -e 'library(echo); stopifnot(exists("estimate_ascertainment"))' \
+    && R -q -e 'remotes::install_gitub("beast-dev/RBeast", upgrate = "never")'
 
 CMD ["/bin/bash"]
