@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema",
-  "$id": "https://raw.githubusercontent.com/rmcolq/echo-nf/main/nextflow_schema.json",
+  "$id": "https://raw.githubusercontent.com/artic-network/echo-nf/main/nextflow_schema.json",
   "title": "rmcolq/echo-nf",
   "description": "Nextflow wrapper for ECHO: estimating missing case counts from timed phylogenetic trees.",
   "type": "object",
